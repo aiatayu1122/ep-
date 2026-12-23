@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" width="320" height="120">
+  <defs>
+    <linearGradient id="stBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5eaf0"/>
+      <stop offset="50%" stop-color="#7c8a9e"/>
+      <stop offset="100%" stop-color="#283140"/>
+    </linearGradient>
+    <linearGradient id="stGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#38e8ff"/>
+    </linearGradient>
+    <filter id="stBlur">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="320" height="120" fill="#0d1118" opacity="0"/>
+  <!-- Sleek sniper stock -->
+  <path d="M10,50 L82,42 L86,66 L22,82 L10,68 Z" fill="url(#stBody)" stroke="#38e8ff" stroke-width="1.4"/>
+  <!-- Bolt-action precision receiver -->
+  <path d="M82,38 L206,40 L216,49 L210,64 L82,66 Z" fill="url(#stBody)" stroke="#6366f1" stroke-width="1.5"/>
+  <!-- Glowing energize rail strip -->
+  <rect x="112" y="47" width="90" height="4" fill="url(#stGlow)" filter="url(#stBlur)"/>
+  <!-- Bolt handle -->
+  <circle cx="116" cy="60" r="4" fill="#38e8ff" stroke="#1e2430" stroke-width="1.5"/>
+  <!-- Sniper box magazine -->
+  <rect x="148" y="65" width="22" height="24" rx="2" fill="#1e2532" stroke="#818cf8" stroke-width="1.5"/>
+  <!-- Grip -->
+  <path d="M98,66 L112,66 L104,96 L90,93 Z" fill="#1d2430"/>
+  <!-- Ultra-long fluted sniper barrel -->
+  <rect x="214" y="45" width="84" height="7" fill="#1e2633" stroke="#94a3b8" stroke-width="1.1"/>
+  <rect x="294" y="41" width="18" height="15" rx="1" fill="#38e8ff" opacity="0.9"/>
+  <!-- Large Long-Range Tactical Scope -->
+  <rect x="108" y="32" width="76" height="7" fill="#202836"/>
+  <path d="M104,19 L186,19 L196,15 L196,33 L184,33 L176,29 L114,29 L104,33 Z" fill="#1a212d" stroke="#818cf8" stroke-width="1.6"/>
+  <circle cx="192" cy="24" r="3.4" fill="#38e8ff" filter="url(#stBlur)"/>
+</svg>

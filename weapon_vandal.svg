@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 110">
+  <defs>
+    <linearGradient id="vBody" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#2c3342"/>
+      <stop offset="55%" stop-color="#171b24"/>
+      <stop offset="100%" stop-color="#0f1218"/>
+    </linearGradient>
+    <linearGradient id="vRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff3650"/>
+      <stop offset="100%" stop-color="#ff8c42"/>
+    </linearGradient>
+  </defs>
+  <polygon points="18,46 66,42 72,60 22,74 14,68" fill="url(#vBody)" stroke="#ff3650" stroke-width="1.5"/>
+  <rect x="66" y="38" width="128" height="22" rx="2" fill="url(#vBody)" stroke="#4c556a" stroke-width="1.5"/>
+  <rect x="194" y="42" width="66" height="8" fill="#1e2430" stroke="#9aa6ba" stroke-width="1"/>
+  <rect x="256" y="40" width="12" height="12" rx="1" fill="#ff3650"/>
+  <rect x="78" y="30" width="54" height="8" rx="1" fill="#252c3b" stroke="#ffd54a" stroke-width="1"/>
+  <circle cx="106" cy="34" r="2.2" fill="#ff3650"/>
+  <polygon points="122,60 138,60 146,94 128,96" fill="#1b202c" stroke="#ff3650" stroke-width="1.4"/>
+  <polygon points="84,60 98,60 90,86 76,84" fill="#181d26" stroke="#64748b" stroke-width="1.2"/>
+  <rect x="70" y="47" width="118" height="4" fill="url(#vRed)"/>
+  <line x1="150" y1="42" x2="188" y2="42" stroke="#ffd54a" stroke-width="2"/>
+  <rect x="155" y="60" width="22" height="7" rx="1" fill="#2a3140" stroke="#ff3650" stroke-width="1"/>
+</svg>

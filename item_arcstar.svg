@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="arcGlow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#e0f7ff"/>
+      <stop offset="35%" stop-color="#38d9ff"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="aGlow">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="#0d1118" opacity="0"/>
+  <circle cx="64" cy="64" r="52" fill="url(#arcGlow)"/>
+  <!-- 4-point electric shuriken -->
+  <g filter="url(#aGlow)">
+    <polygon points="64,10 76,52 118,64 76,76 64,118 52,76 10,64 52,52" fill="#1f3146" stroke="#38e8ff" stroke-width="3"/>
+    <polygon points="64,18 71,54 110,64 71,74 64,110 57,74 18,64 57,54" fill="#0c1826" stroke="#bae6fd" stroke-width="1.2"/>
+  </g>
+  <circle cx="64" cy="64" r="14" fill="#0f2538" stroke="#38e8ff" stroke-width="2.5"/>
+  <circle cx="64" cy="64" r="7" fill="#e0f9ff" filter="url(#aGlow)"/>
+  <!-- Electric spark arcs -->
+  <path d="M36,36 L48,46 L44,52" fill="none" stroke="#7ceeff" stroke-width="2"/>
+  <path d="M92,92 L80,82 L84,76" fill="none" stroke="#7ceeff" stroke-width="2"/>
+</svg>

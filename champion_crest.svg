@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#fff4b8"/>
+      <stop offset="45%" stop-color="#ffb638"/>
+      <stop offset="100%" stop-color="#ff4824" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0a6"/>
+      <stop offset="45%" stop-color="#f5b833"/>
+      <stop offset="100%" stop-color="#9e5e10"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff4f3d"/>
+      <stop offset="50%" stop-color="#c9241e"/>
+      <stop offset="100%" stop-color="#610c0a"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="256" height="256" fill="#0d1118" opacity="0"/>
+  <circle cx="128" cy="128" r="96" fill="url(#coreGlow)"/>
+  <!-- Outer hexagonal frame -->
+  <polygon points="128,16 222,70 222,186 128,240 34,186 34,70" fill="none" stroke="url(#goldGrad)" stroke-width="4" opacity="0.55"/>
+  <!-- Left & Right metallic wings -->
+  <polygon points="128,118 20,66 42,102 88,128 38,136 62,158 106,154 128,176" fill="url(#goldGrad)" stroke="#2b1906" stroke-width="2"/>
+  <polygon points="128,118 236,66 214,102 168,128 218,136 194,158 150,154 128,176" fill="url(#goldGrad)" stroke="#2b1906" stroke-width="2"/>
+  <!-- Crimson wing accents -->
+  <polygon points="44,82 96,112 72,114" fill="url(#crimsonGrad)"/>
+  <polygon points="212,82 160,112 184,114" fill="url(#crimsonGrad)"/>
+  <!-- Central Apex Shield / Crest -->
+  <polygon points="128,36 176,78 162,172 128,220 94,172 80,78" fill="url(#crimsonGrad)" stroke="url(#goldGrad)" stroke-width="6"/>
+  <polygon points="128,54 160,86 149,162 128,198 107,162 96,86" fill="#18121a" stroke="#ffd54a" stroke-width="2"/>
+  <!-- Crown Apex A-shape -->
+  <polygon points="128,74 152,148 139,148 128,112 117,148 104,148" fill="url(#goldGrad)" filter="url(#glow)"/>
+  <polygon points="128,132 138,148 128,166 118,148" fill="#fff6cc" filter="url(#glow)"/>
+  <!-- Top crown spikes -->
+  <polygon points="104,64 114,42 122,60 128,28 134,60 142,42 152,64" fill="url(#goldGrad)" stroke="#2b1906" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 110">
+  <defs>
+    <linearGradient id="zrBlue" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="zrArc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38e8ff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+  </defs>
+  <polygon points="8,48 56,42 62,62 12,76 6,68" fill="url(#zrBlue)" stroke="#38e8ff" stroke-width="1.6"/>
+  <rect x="58" y="37" width="96" height="26" rx="3" fill="url(#zrBlue)" stroke="#38e8ff" stroke-width="1.8"/>
+  <rect x="154" y="36" width="112" height="7" rx="2" fill="#1e40af" stroke="#38e8ff" stroke-width="1.5"/>
+  <rect x="154" y="55" width="112" height="7" rx="2" fill="#1e40af" stroke="#38e8ff" stroke-width="1.5"/>
+  <rect x="154" y="46" width="118" height="6" rx="2" fill="url(#zrArc)"/>
+  <rect x="172" y="32" width="10" height="34" rx="2" fill="#0f172a" stroke="#7dd3fc" stroke-width="1.4"/>
+  <rect x="206" y="32" width="10" height="34" rx="2" fill="#0f172a" stroke="#7dd3fc" stroke-width="1.4"/>
+  <rect x="240" y="32" width="10" height="34" rx="2" fill="#0f172a" stroke="#7dd3fc" stroke-width="1.4"/>
+  <rect x="74" y="21" width="66" height="14" rx="4" fill="#0f172a" stroke="#38e8ff" stroke-width="1.8"/>
+  <circle cx="136" cy="28" r="5" fill="#38e8ff"/>
+  <polygon points="86,63 102,63 94,88 78,86" fill="#0f172a" stroke="#38e8ff" stroke-width="1.4"/>
+</svg>

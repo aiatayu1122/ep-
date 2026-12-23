@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" width="320" height="120">
+  <defs>
+    <linearGradient id="reBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b95a5"/>
+      <stop offset="50%" stop-color="#3c4452"/>
+      <stop offset="100%" stop-color="#191e27"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="120" fill="#0d1118" opacity="0"/>
+  <!-- Full-auto tactical pistol centered large -->
+  <path d="M74,34 L236,34 L244,44 L244,58 L74,58 Z" fill="url(#reBody)" stroke="#ff9b37" stroke-width="1.7"/>
+  <rect x="92" y="40" width="132" height="5" fill="#ff9b37"/>
+  <!-- Extended grip & long light-ammo magazine -->
+  <path d="M88,58 L128,58 L112,102 L72,98 Z" fill="#232a35" stroke="#8592a2" stroke-width="1.5"/>
+  <path d="M98,96 L112,98 L108,112 L94,110 Z" fill="#ff9b37"/>
+  <!-- Under-barrel laser & trigger guard -->
+  <path d="M126,58 L160,58 L156,74 L120,74" fill="none" stroke="#64748b" stroke-width="3"/>
+  <rect x="172" y="58" width="52" height="11" rx="2" fill="#1b212b" stroke="#ff9b37" stroke-width="1.2"/>
+  <circle cx="222" cy="63" r="2.2" fill="#ff3b2f"/>
+  <!-- Compensator brake -->
+  <rect x="242" y="34" width="22" height="22" rx="2" fill="#262e3b" stroke="#ff9b37" stroke-width="1.5"/>
+  <!-- Micro reflex sight -->
+  <path d="M116,34 L122,19 L154,19 L158,34 Z" fill="#1a202a" stroke="#38e8ff" stroke-width="1.4"/>
+  <circle cx="138" cy="26" r="2.4" fill="#ff3b2f"/>
+</svg>

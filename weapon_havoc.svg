@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" width="320" height="120">
+  <defs>
+    <linearGradient id="hvBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2ebf5"/>
+      <stop offset="50%" stop-color="#8b9db0"/>
+      <stop offset="100%" stop-color="#2b3644"/>
+    </linearGradient>
+    <filter id="hvGlow"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="320" height="120" fill="#0d1118" opacity="0"/>
+  <path d="M18,46 L82,40 L86,74 L22,82 L14,66 Z" fill="url(#hvBody)" stroke="#22d3ee" stroke-width="1.5"/>
+  <path d="M82,38 L226,38 L240,50 L236,70 L82,72 Z" fill="url(#hvBody)" stroke="#38e8ff" stroke-width="1.5"/>
+  <!-- Glowing energy plasma chamber -->
+  <rect x="116" y="45" width="96" height="10" rx="4" fill="#0c1926"/>
+  <rect x="122" y="48" width="84" height="4" rx="2" fill="#22f3ff" filter="url(#hvGlow)"/>
+  <path d="M150,70 L170,70 L176,104 L156,106 Z" fill="#182534" stroke="#22d3ee" stroke-width="1.7"/>
+  <path d="M110,70 L126,70 L118,98 L102,95 Z" fill="#1c232d"/>
+  <rect x="236" y="44" width="56" height="11" fill="#1d2836" stroke="#22d3ee" stroke-width="1.3"/>
+  <rect x="284" y="41" width="18" height="17" rx="2" fill="#22d3ee" opacity="0.8"/>
+  <rect x="96" y="31" width="108" height="6" fill="#24303e"/>
+  <rect x="126" y="19" width="32" height="12" rx="2" fill="#152230" stroke="#7ef29a" stroke-width="1.4"/>
+  <circle cx="142" cy="25" r="2.5" fill="#22f3ff" filter="url(#hvGlow)"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 110">
+  <defs>
+    <linearGradient id="rTube" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b7f5e"/>
+      <stop offset="50%" stop-color="#4b5d43"/>
+      <stop offset="100%" stop-color="#2e3b29"/>
+    </linearGradient>
+    <linearGradient id="rHead" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff6a1a"/>
+      <stop offset="65%" stop-color="#ffaa2b"/>
+      <stop offset="100%" stop-color="#fff1a8"/>
+    </linearGradient>
+  </defs>
+  <polygon points="10,43 26,48 26,62 10,67" fill="#2c3329" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="26" y="47" width="182" height="16" rx="2" fill="url(#rTube)" stroke="#1f2937" stroke-width="1.5"/>
+  <rect x="74" y="44" width="66" height="22" rx="3" fill="#7c4a27" stroke="#3b2313" stroke-width="1.4"/>
+  <polygon points="116,63 130,63 122,92 108,89" fill="#1e242c" stroke="#64748b" stroke-width="1.2"/>
+  <polygon points="164,63 176,63 170,88 158,85" fill="#1e242c" stroke="#64748b" stroke-width="1.2"/>
+  <polygon points="208,45 232,33 272,55 232,77 208,65" fill="url(#rHead)" stroke="#fff" stroke-width="1.4"/>
+  <line x1="232" y1="33" x2="232" y2="77" stroke="#d9480f" stroke-width="2"/>
+  <rect x="190" y="34" width="10" height="13" fill="#334155"/>
+  <circle cx="195" cy="36" r="2.2" fill="#38e8ff"/>
+</svg>

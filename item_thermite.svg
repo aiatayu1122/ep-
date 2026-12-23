@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="thGlow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#ffd269" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#ff6a1a" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#ff3b00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="thCan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#222831"/>
+      <stop offset="50%" stop-color="#4f5a67"/>
+      <stop offset="100%" stop-color="#1b2028"/>
+    </linearGradient>
+    <filter id="tBlur">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="#0d1118" opacity="0"/>
+  <circle cx="64" cy="64" r="50" fill="url(#thGlow)"/>
+  <!-- Tilted cylinder canister -->
+  <g transform="rotate(-24 64 64)">
+    <rect x="40" y="18" width="48" height="92" rx="8" fill="url(#thCan)" stroke="#929fae" stroke-width="2"/>
+    <rect x="40" y="28" width="48" height="10" fill="#ff7722"/>
+    <rect x="40" y="90" width="48" height="10" fill="#ff7722"/>
+    <!-- Glowing molten window -->
+    <rect x="52" y="44" width="24" height="40" rx="5" fill="#1b0d06" stroke="#ff9f43" stroke-width="2"/>
+    <rect x="56" y="48" width="16" height="32" rx="3" fill="#ff7b24" filter="url(#tBlur)"/>
+    <rect x="60" y="54" width="8" height="20" rx="2" fill="#fff0a6"/>
+    <!-- Top cap & ignition ring -->
+    <rect x="52" y="10" width="24" height="10" rx="2" fill="#2c3440" stroke="#ffd54a" stroke-width="1.5"/>
+  </g>
+</svg>

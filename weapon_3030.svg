@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" width="320" height="120">
+  <defs>
+    <linearGradient id="rpWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9e6d45"/>
+      <stop offset="55%" stop-color="#694225"/>
+      <stop offset="100%" stop-color="#362011"/>
+    </linearGradient>
+    <linearGradient id="rpMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7c8796"/>
+      <stop offset="100%" stop-color="#222a33"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="120" fill="#0d1118" opacity="0"/>
+  <!-- Classic frontier rifle stock -->
+  <path d="M14,52 L92,42 L94,68 L22,86 L12,70 Z" fill="url(#rpWood)" stroke="#36e2aa" stroke-width="1.4"/>
+  <!-- Receiver with green heavy-ammo capacitor -->
+  <path d="M90,38 L194,38 L200,50 L196,66 L90,68 Z" fill="url(#rpMetal)" stroke="#36e2aa" stroke-width="1.6"/>
+  <rect x="108" y="45" width="74" height="6" rx="2" fill="#36e2aa"/>
+  <!-- Iconic lever loop -->
+  <path d="M104,67 L138,67 L134,86 L98,84 Z" fill="none" stroke="#9aa6b8" stroke-width="3.5"/>
+  <!-- Long wood forend + heavy barrel -->
+  <rect x="196" y="52" width="54" height="12" rx="2" fill="url(#rpWood)"/>
+  <rect x="198" y="43" width="98" height="8" fill="#232b36" stroke="#8592a2" stroke-width="1.1"/>
+  <rect x="292" y="40" width="14" height="14" fill="#36e2aa"/>
+  <!-- Sleek 2x Bruiser-style scope -->
+  <rect x="116" y="21" width="54" height="14" rx="2" fill="#182228" stroke="#36e2aa" stroke-width="1.4"/>
+  <circle cx="164" cy="28" r="3" fill="#7ef29a"/>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" width="320" height="120">
+  <defs>
+    <linearGradient id="vtBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2f6fb"/>
+      <stop offset="52%" stop-color="#c3cedb"/>
+      <stop offset="100%" stop-color="#697585"/>
+    </linearGradient>
+    <linearGradient id="vtGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#7ef29a"/>
+    </linearGradient>
+    <filter id="vBlur">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="320" height="120" fill="#0d1118" opacity="0"/>
+  <!-- Compact skeleton stock -->
+  <path d="M26,46 L76,42 L76,54 L36,62 L36,78 L22,78 Z" fill="#232a34" stroke="#7c8b9c" stroke-width="1.4"/>
+  <!-- Sleek white-and-titanium energy SMG chassis -->
+  <path d="M74,38 L228,36 L246,50 L236,70 L76,72 Z" fill="url(#vtBody)" stroke="#2d3642" stroke-width="1.5"/>
+  <!-- Dark lower grip frame -->
+  <path d="M84,64 L196,64 L192,76 L86,76 Z" fill="#1e252e"/>
+  <!-- Energy core tube glowing cyan-lime -->
+  <rect x="116" y="45" width="96" height="8" rx="4" fill="#0b1520"/>
+  <rect x="120" y="47" width="88" height="4" rx="2" fill="url(#vtGlow)" filter="url(#vBlur)"/>
+  <!-- Angled grip -->
+  <path d="M126,74 L142,74 L132,104 L116,101 Z" fill="#1e252e" stroke="#64748b" stroke-width="1.2"/>
+  <!-- Extended energy battery magazine -->
+  <path d="M168,72 L188,72 L202,104 L182,107 Z" fill="#1b2633" stroke="#22d3ee" stroke-width="1.6"/>
+  <line x1="176" y1="80" x2="188" y2="99" stroke="#7ef29a" stroke-width="2.5"/>
+  <!-- Square futuristic barrel shroud -->
+  <path d="M236,42 L288,42 L292,50 L288,60 L236,60 Z" fill="#202833" stroke="#22d3ee" stroke-width="1.4"/>
+  <rect x="260" y="47" width="22" height="5" fill="url(#vtGlow)" filter="url(#vBlur)"/>
+  <!-- Top compact reflex sight -->
+  <rect x="108" y="31" width="92" height="6" fill="#27313d"/>
+  <path d="M126,31 L132,18 L162,18 L166,31 Z" fill="#1c242e" stroke="#22d3ee" stroke-width="1.4"/>
+  <circle cx="146" cy="24" r="2.5" fill="#7ef29a" filter="url(#vBlur)"/>
+</svg>

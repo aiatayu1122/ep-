@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 110">
+  <defs>
+    <linearGradient id="prBlade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="55%" stop-color="#e879f9"/>
+      <stop offset="100%" stop-color="#fdf4ff"/>
+    </linearGradient>
+    <linearGradient id="prGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+  <polygon points="18,62 76,56 78,66 20,72" fill="#1e1b4b" stroke="#ffd54a" stroke-width="1.6"/>
+  <line x1="28" y1="60" x2="26" y2="70" stroke="#e879f9" stroke-width="2.5"/>
+  <line x1="42" y1="59" x2="40" y2="69" stroke="#e879f9" stroke-width="2.5"/>
+  <line x1="56" y1="58" x2="54" y2="68" stroke="#e879f9" stroke-width="2.5"/>
+  <polygon points="74,40 88,40 92,80 76,80" fill="url(#prGold)" stroke="#fff7d6" stroke-width="1.4"/>
+  <polygon points="88,48 244,30 272,42 238,54 90,64" fill="url(#prBlade)" stroke="#fdf4ff" stroke-width="1.4"/>
+  <line x1="94" y1="53" x2="254" y2="39" stroke="#ffffff" stroke-width="2.4" opacity="0.9"/>
+  <polygon points="118,34 150,26 142,38" fill="#e879f9" opacity="0.7"/>
+  <polygon points="186,28 218,22 210,33" fill="#c084fc" opacity="0.75"/>
+</svg>

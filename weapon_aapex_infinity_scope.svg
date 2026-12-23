@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 110">
+  <defs>
+    <linearGradient id="infPrism" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0%" stop-color="#00ffea"/>
+      <stop offset="35%" stop-color="#ffd54a"/>
+      <stop offset="70%" stop-color="#ff4fd8"/>
+      <stop offset="100%" stop-color="#38e8ff"/>
+    </linearGradient>
+    <linearGradient id="infWhite" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="infGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fff4b8"/>
+      <stop offset="50%" stop-color="#ffd54a"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="scopeTube" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+  </defs>
+  <!-- Stock & Receiver (matching aapex_infinity) -->
+  <polygon points="10,49 64,42 70,64 16,80 6,70" fill="url(#infWhite)" stroke="url(#infPrism)" stroke-width="2.2"/>
+  <rect x="64" y="36" width="132" height="28" rx="4" fill="url(#infWhite)" stroke="url(#infPrism)" stroke-width="2.4"/>
+  <rect x="70" y="47" width="122" height="7" rx="3" fill="url(#infPrism)"/>
+  <circle cx="130" cy="50" r="10" fill="#0f172a" stroke="#ffd54a" stroke-width="2.2"/>
+  <circle cx="130" cy="50" r="5" fill="#00ffea"/>
+  <!-- Twin gold/cyan elongated railgun sniper barrel -->
+  <rect x="196" y="39" width="68" height="6" rx="2" fill="url(#infGold)"/>
+  <rect x="196" y="55" width="68" height="6" rx="2" fill="url(#infGold)"/>
+  <rect x="196" y="47" width="72" height="6" rx="2" fill="#00ffea"/>
+  <polygon points="264,38 278,50 264,62" fill="url(#infPrism)"/>
+  <!-- Heavy 6x-10x Sniper Scope mounted on dual rails -->
+  <rect x="88" y="27" width="10" height="10" rx="1" fill="#1e293b" stroke="#ffd54a" stroke-width="1.2"/>
+  <rect x="136" y="27" width="10" height="10" rx="1" fill="#1e293b" stroke="#ffd54a" stroke-width="1.2"/>
+  <polygon points="68,14 82,16 82,28 68,30" fill="url(#scopeTube)" stroke="url(#infPrism)" stroke-width="1.6"/>
+  <rect x="82" y="17" width="74" height="10" rx="2" fill="url(#scopeTube)" stroke="url(#infGold)" stroke-width="1.6"/>
+  <polygon points="156,17 180,10 180,34 156,27" fill="url(#scopeTube)" stroke="url(#infPrism)" stroke-width="1.8"/>
+  <!-- Scope turret & glowing lenses -->
+  <rect x="112" y="9" width="14" height="8" rx="2" fill="#1e293b" stroke="#ff4fd8" stroke-width="1.4"/>
+  <circle cx="119" cy="22" r="3" fill="#ffd54a"/>
+  <rect x="65" y="16" width="3" height="12" rx="1" fill="#00ffea"/>
+  <rect x="180" y="12" width="4" height="20" rx="1.5" fill="#00ffea"/>
+  <!-- Mag, Grip & Under-rail -->
+  <polygon points="118,64 138,64 146,100 126,101" fill="url(#infGold)" stroke="#ffffff" stroke-width="1.6"/>
+  <polygon points="80,64 96,64 88,91 72,89" fill="#1e293b" stroke="#00ffea" stroke-width="1.5"/>
+  <polygon points="154,64 184,64 178,74 156,74" fill="url(#infPrism)" opacity="0.9"/>
+</svg>

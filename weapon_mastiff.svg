@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" width="320" height="120">
+  <defs>
+    <linearGradient id="msBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c9382c"/>
+      <stop offset="50%" stop-color="#5c1e1e"/>
+      <stop offset="100%" stop-color="#211214"/>
+    </linearGradient>
+    <linearGradient id="msSteel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7c8796"/>
+      <stop offset="100%" stop-color="#262c36"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="120" fill="#0d1118" opacity="0"/>
+  <!-- Heavy straight shotgun stock -->
+  <path d="M16,52 L82,42 L86,68 L22,82 L14,68 Z" fill="url(#msSteel)" stroke="#ff6a1a" stroke-width="1.4"/>
+  <!-- Heavy Crimson Mastiff Frame -->
+  <path d="M82,38 L254,38 L266,46 L266,68 L82,70 Z" fill="url(#msBody)" stroke="#ff6a1a" stroke-width="1.7"/>
+  <!-- Glowing horizontal choke heat slots -->
+  <rect x="116" y="45" width="124" height="5" fill="#ff9d2e"/>
+  <rect x="150" y="56" width="84" height="14" rx="2" fill="url(#msSteel)" stroke="#ff6a1a" stroke-width="1.2"/>
+  <path d="M98,69 L116,69 L106,99 L90,96 Z" fill="#1d222b"/>
+  <!-- Iconic Wide Flat Mastiff Muzzle -->
+  <rect x="264" y="34" width="38" height="24" rx="2" fill="url(#msSteel)" stroke="#ff5954" stroke-width="1.8"/>
+  <line x1="268" y1="46" x2="298" y2="46" stroke="#ff9d2e" stroke-width="3"/>
+  <!-- Integrated flip-up iron sight wings -->
+  <path d="M108,38 L114,24 L128,24 L132,38" fill="none" stroke="#ff6a1a" stroke-width="2.5"/>
+  <circle cx="121" cy="30" r="2.2" fill="#ffd54a"/>
+</svg>
