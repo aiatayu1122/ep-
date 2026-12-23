@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Legends | エーペックスレジェンズ</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- 画面エフェクトレイヤー -->
+  <div id="screen-fx">
+    <div id="fx-void"></div>
+    <div id="fx-stim"></div>
+    <div id="fx-beast"></div>
+    <div id="fx-ring-damage"></div>
+    <div id="fx-damage-flash"></div>
+    <div id="fx-speedlines"></div>
+    <div id="fx-kill-flash"></div>
+    <div id="fx-evo-flash"></div>
+    <div id="fx-heal-aura"></div>
+    <div id="fx-heal-burst"></div>
+    <div id="fx-scan-pulse"></div>
+    <div id="fx-muzzle-vignette"></div>
+    <!-- ホラーエフェクトレイヤー -->
+    <div id="fx-horror-vignette"></div>
+    <div id="fx-lightning"></div>
+    <div id="fx-claw-marks" class="hidden">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="none">
+        <path d="M55,15 L145,285" stroke="#ff1e2d" stroke-width="14" stroke-linecap="round"/>
+        <path d="M180,8 L245,292" stroke="#ff0f24" stroke-width="18" stroke-linecap="round"/>
+        <path d="M295,22 L345,278" stroke="#e01424" stroke-width="13" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div id="fx-jumpscare" class="hidden">
+      <svg viewBox="0 0 400 400">
+        <rect width="400" height="400" fill="#050108" opacity="0.88"/>
+        <ellipse cx="200" cy="210" rx="115" ry="155" fill="#0a060e" stroke="#4a0e1a" stroke-width="4"/>
+        <ellipse cx="152" cy="175" rx="28" ry="14" fill="#ff1a1a"/>
+        <ellipse cx="248" cy="175" rx="28" ry="14" fill="#ff1a1a"/>
+        <ellipse cx="152" cy="175" rx="10" ry="6" fill="#fff"/>
+        <ellipse cx="248" cy="175" rx="10" ry="6" fill="#fff"/>
+        <path d="M135,275 Q200,330 265,275 Q200,295 135,275 Z" fill="#ff0f24"/>
+      </svg>
+    </div>
+    <div id="fx-scope-overlay" class="hidden">
+      <div class="scope-cross-h"></div>
+      <div class="scope-cross-v"></div>
+      <div class="scope-mil"></div>
+      <div class="scope-range">6x - 10x OPTIC</div>
+    </div>
+  </div>
+
+  <!-- フローティングUIレイヤー（ダメージ数値・ピン・スキャン枠・デスボックス案内） -->
+  <div id="world-markers"></div>
+
+  <!-- メインメニュー / レジェンド選択画面 -->
+  <div id="menu-screen" class="overlay-screen">
+    <div class="lobby-bg-art"></div>
+    <div class="lobby-bg-scrim"></div>
+    <div class="lobby-scanlines"></div>
+
+    <header class="menu-header">
+      <div class="header-left">
+        <div class="logo-badge">SEASON 01 // BATTLE ROYALE FPS</div>
+        <h1 id="lobby-game-title" class="game-title secret-title-hit" title="Apex Legends">
+          <img src="assets/apex_legends_logo.svg" alt="Apex Legends" class="apex-logo-img" />
+          <span class="apex-logo-jp">エーペックスレジェンズ</span>
+        </h1>
+        <p class="game-subtitle">進化シールド・高速スライディング・壁ジャンプ・戦術アビリティ搭載 本格3Dバトルロイヤル</p>
+      </div>
+      <div class="header-right">
+        <button id="header-coins-pill" class="coins-header-pill" type="button" title="最強武器ショップを開く">
+          <span class="coin-icon">🪙</span>
+          <strong id="header-coins-val">1,000</strong>
+          <span class="coin-unit">AC</span>
+        </button>
+        <button id="career-header-pill" class="career-header-pill" type="button" title="戦績・ランク＆カスタムルールを開く">
+          <span id="chp-rank" class="chp-rank">BRONZE</span>
+          <span class="chp-meta">
+            <strong id="chp-level">Lv.1</strong>
+            <span class="chp-xp-track"><span id="chp-xp-fill"></span></span>
+          </span>
+          <span id="chp-stats" class="chp-stats">0 RP · 0勝</span>
+        </button>
+        <button id="btn-open-quests" class="btn-header-rule btn-quests" type="button" title="クエスト＆秘密武器条件">📋 クエスト <span id="quest-badge-count" class="quest-badge hidden">0</span></button>
+        <button id="btn-toggle-bgm" class="btn-header-rule btn-bgm" type="button" title="BGM ON/OFF [M]">🎵 BGM</button>
+        <button id="btn-open-career" class="btn-header-rule" type="button">⚙ ルール</button>
+        <div class="header-status">
+          <span class="status-dot"></span>
+          <span>ARENA ONLINE</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="menu-body">
+      <!-- 左：レジェンド選択＆大型ヒーローショーケース -->
+      <section class="legend-select-panel">
+        <h2 class="panel-title">SELECT YOUR LEGEND <span>レジェンド選択（全6名）</span></h2>
+        <div id="legend-cards" class="legend-cards"></div>
+
+        <div class="legend-showcase">
+          <div class="hero-portrait-frame" id="hero-portrait-frame">
+            <img id="legend-hero-img" src="assets/legend_phantom.png" alt="Legend" />
+            <div class="hero-portrait-glow"></div>
+            <div class="hero-portrait-meta">
+              <div id="hero-en-name" class="hero-en-name">PHANTOM</div>
+              <div id="hero-tagline" class="hero-tagline">異次元の裂け目を渡る影の暗殺者</div>
+            </div>
+          </div>
+          <div id="legend-detail" class="legend-detail"></div>
+        </div>
+      </section>
+
+      <!-- 右：出撃ロードアウト・出撃モード・操作ガイド -->
+      <section class="mode-select-panel">
+        <h2 class="panel-title">DEPLOY LOADOUT &amp; MODE <span>武器選択＆出撃</span></h2>
+
+        <!-- 現在の初期装備2武器プレビュー＆武器選択ボタン -->
+        <div class="loadout-preview-box">
+          <div class="loadout-slots-row">
+            <div class="lslot-mini" id="lobby-slot-0" data-slot="0">
+              <div class="lslot-tag">SLOT 1</div>
+              <img id="lobby-w0-img" src="assets/weapon_r301.png" alt="Slot 1" />
+              <div class="lslot-info">
+                <strong id="lobby-w0-name">R-301</strong>
+                <span id="lobby-w0-ammo">28発 / 予備140</span>
+              </div>
+            </div>
+            <div class="lslot-mini" id="lobby-slot-1" data-slot="1">
+              <div class="lslot-tag">SLOT 2</div>
+              <img id="lobby-w1-img" src="assets/weapon_peacekeeper.png" alt="Slot 2" />
+              <div class="lslot-info">
+                <strong id="lobby-w1-name">PK</strong>
+                <span id="lobby-w1-ammo">5発 / 予備25</span>
+              </div>
+            </div>
+          </div>
+          <button id="btn-open-loadout" class="btn-loadout">
+            🔫 武器選択・最強ショップ（全35種 / 🪙 AC購入）
+          </button>
+        </div>
+
+        <div class="mode-buttons">
+          <button id="btn-start-br" class="btn-primary">
+            <span class="btn-tag">RECOMMENDED</span>
+            <span class="btn-main">BATTLE ROYALE</span>
+            <span class="btn-desc">味方AI2名＋敵部隊・明るい視界＆ホラーエフェクト・ネオン迷路都市</span>
+          </button>
+          <div class="mode-sub-row">
+            <button id="btn-start-range" class="btn-secondary">
+              <span class="btn-tag">PRACTICE</span>
+              <span class="btn-main">FIRING RANGE</span>
+              <span class="btn-desc">全24武器＆キャラコン練習</span>
+            </button>
+            <button id="btn-start-spike" class="btn-secondary btn-spike">
+              <span class="btn-tag">VALORANT × APEX</span>
+              <span class="btn-main">SPIKE RUSH</span>
+              <span class="btn-desc">BO5 スパイク設置・防衛戦</span>
+            </button>
+          </div>
+          <div class="mode-sub-row">
+            <button id="btn-start-zwave" class="btn-secondary btn-zwave">
+              <span class="btn-tag">ZOMBIE // SOLO WAVE 1-500</span>
+              <span class="btn-main">ZOMBIE SURVIVAL</span>
+              <span class="btn-desc">ソロ防衛戦・最大500ウェーブ（×1.5倍増）</span>
+            </button>
+            <button id="btn-start-zboss" class="btn-secondary btn-zboss">
+              <span class="btn-tag">ZOMBIE // SOLO RAID</span>
+              <span class="btn-main">ZOMBIE BOSS RAID</span>
+              <span class="btn-desc">ソロ巨大ボス＋群れ討伐レイド</span>
+            </button>
+          </div>
+          <div class="zombie-warp-row" id="lobby-zombie-warp">
+            <span class="zwarp-label">☣ いきなり飛ぶ:</span>
+            <button type="button" class="zwarp-btn" data-wave="100">W100</button>
+            <button type="button" class="zwarp-btn" data-wave="200">W200</button>
+            <button type="button" class="zwarp-btn" data-wave="300">W300</button>
+            <button type="button" class="zwarp-btn" data-wave="400">W400</button>
+            <button type="button" class="zwarp-btn" data-wave="500">W500</button>
+          </div>
+          <div class="horror-toggle-row lite-toggle-row quality-select-row">
+            <label for="quality-select">⚡ 画質プリセット:</label>
+            <select id="quality-select">
+              <option value="lite_uhd" selected>⚡ 超軽量×超高画質（スマートHD・推奨）</option>
+              <option value="ultra_hd">超高画質（ULTRA HD）</option>
+              <option value="high">高画質（HD）</option>
+              <option value="balanced">バランス</option>
+              <option value="ultra_lite">超軽量（60FPS最優先）</option>
+              <option value="super_turbo">超爆速（最軽量・低スペック用）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="controls-guide">
+          <h3>CONTROLS <span>操作方法</span></h3>
+          <div class="controls-grid">
+            <div><kbd>W A S D</kbd> 移動</div>
+            <div><kbd>Shift</kbd> スプリント</div>
+            <div><kbd>C</kbd>/<kbd>Ctrl</kbd> スライディング</div>
+            <div><kbd>Space</kbd> ジャンプ/壁登り</div>
+            <div><kbd>左クリック</kbd> 射撃</div>
+            <div><kbd>右クリック</kbd> ADS覗き込み</div>
+            <div><kbd>R</kbd> リロード</div>
+            <div><kbd>1</kbd><kbd>2</kbd>/<kbd>ホイール</kbd> 武器切替</div>
+            <div><kbd>Q</kbd> 戦術アビリティ</div>
+            <div><kbd>Z</kbd> アルティメット</div>
+            <div><kbd>4</kbd> 回復(長押しホイール)</div>
+            <div><kbd>G</kbd> 投げ物 (<kbd>B</kbd> 切替)</div>
+            <div><kbd>V</kbd> 近接パンチ</div>
+            <div><kbd>E</kbd> 拾う/蘇生/バルーン</div>
+            <div><kbd>F</kbd>/<kbd>中クリック</kbd> ピン</div>
+            <div><kbd>Tab</kbd> インベントリ</div>
+            <div><kbd>L</kbd> 武器選択＆詳細</div>
+            <div><kbd>T</kbd> 懐中電灯ON/OFF</div>
+            <div><kbd>6</kbd><kbd>7</kbd><kbd>8</kbd><kbd>9</kbd> 建築 <kbd>U</kbd>編集</div>
+            <div><kbd>X</kbd> スモーク / <kbd>H</kbd> フック / <kbd>M</kbd> BGM</div>
+            <div><kbd>Enter</kbd>/<kbd>Y</kbd> ゲーム内チャット</div>
+          </div>
+          <div class="sensitivity-row">
+            <label for="sens-slider">マウス感度: <span id="sens-val">1.0</span></label>
+            <input type="range" id="sens-slider" min="0.3" max="2.5" step="0.1" value="1.0" />
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ロビー下部：武器ギャラリー（全35種・クリックで詳細！） -->
+    <section class="arsenal-section">
+      <div class="arsenal-label">ARSENAL LINEUP <span>全35武器（基本24＋最強ショップ10＋秘密1）</span></div>
+      <div id="arsenal-strip" class="arsenal-strip"></div>
+    </section>
+  </div>
+
+  <!-- 開幕「YOUR SQUAD」3連バナー紹介画面 -->
+  <div id="squad-intro" class="hidden">
+    <div class="squad-intro-bg"></div>
+    <div class="squad-intro-header">YOUR SQUAD <span>あなたの部隊</span></div>
+    <div id="squad-intro-cards" class="squad-intro-cards"></div>
+    <div class="squad-intro-skip">[Space] または クリックでスキップ</div>
+  </div>
+
+  <!-- ゲーム中HUD -->
+  <div id="hud" class="hidden">
+    <!-- 左上：ミニマップ＆リングタイマー -->
+    <div id="minimap-box">
+      <canvas id="minimap-canvas" width="184" height="184"></canvas>
+      <div id="ring-info-bar">
+        <span id="ring-round-label">ROUND 1</span>
+        <span id="ring-timer-label">01:15</span>
+      </div>
+    </div>
+
+    <!-- 上部コンパス -->
+    <div id="compass-bar">
+      <div id="compass-track"></div>
+      <div class="compass-center-tick">▼</div>
+    </div>
+
+    <!-- Phase 6 VALORANT風 スパイク設置戦 HUD -->
+    <div id="spike-hud" class="hidden">
+      <div class="spike-score atk">ATK <strong id="spike-score-atk">0</strong></div>
+      <div class="spike-center">
+        <div id="spike-round-label" class="spike-round">ROUND 1</div>
+        <div id="spike-status-label" class="spike-status">SITE A / B で [E]長押し設置</div>
+      </div>
+      <div class="spike-score def"><strong id="spike-score-def">0</strong> DEF</div>
+    </div>
+
+    <!-- ゾンビボスHPバー (ZOMBIE BOSS RAID) -->
+    <div id="boss-hud" class="hidden">
+      <div class="boss-hud-top">
+        <span id="boss-hud-name" class="boss-hud-name">☠ NECRON OVERLORD</span>
+        <span id="boss-hud-phase" class="boss-hud-phase">PHASE 1</span>
+      </div>
+      <div class="boss-hp-track"><div id="boss-hp-fill" class="boss-hp-fill"></div></div>
+      <div id="boss-hp-text" class="boss-hp-text">2400 / 2400 HP</div>
+    </div>
+
+    <!-- 右上：残り部隊・生存数・キル・ダメージ -->
+    <div id="match-stats">
+      <div class="stat-pill squads-pill">
+        <span class="stat-label">部隊残数</span>
+        <span id="stat-squads" class="stat-num">8</span>
+      </div>
+      <div class="stat-pill alive-pill">
+        <span class="stat-label">生存</span>
+        <span id="stat-alive" class="stat-num">24</span>
+      </div>
+      <div class="stat-pill kills-pill">
+        <span class="stat-label"><span id="kill-leader-crown" class="hidden">👑 </span>KILLS</span>
+        <span id="stat-kills" class="stat-num">0</span>
+      </div>
+      <div class="stat-pill dmg-pill">
+        <span class="stat-label">DAMAGE</span>
+        <span id="stat-damage" class="stat-num">0</span>
+      </div>
+      <div class="stat-pill fps-pill">
+        <span class="stat-label">FPS</span>
+        <span id="stat-fps" class="stat-num">60</span>
+      </div>
+    </div>
+
+    <!-- キルログ -->
+    <div id="kill-feed"></div>
+
+    <!-- パッシブ警告・アナウンス通知 -->
+    <div id="center-banner" class="hidden"></div>
+    <div id="horror-warning" class="hidden">👁 闇の気配が迫っている… [T] 懐中電灯</div>
+    <div id="wraith-warning" class="hidden">⚠ 敵に狙われている！ [Q] 虚空へ回避可能</div>
+
+    <!-- スカイダイブ案内 -->
+    <div id="skydive-prompt" class="hidden">
+      <div class="skydive-title">DROPSHIP DEPLOYMENT</div>
+      <div class="skydive-sub"><kbd>Space</kbd> または <kbd>E</kbd> で降下開始！ 視点方向へダイブ</div>
+    </div>
+
+    <!-- クロスヘア & ヒットマーカー -->
+    <div id="crosshair">
+      <div class="ch-line ch-top"></div>
+      <div class="ch-line ch-bottom"></div>
+      <div class="ch-line ch-left"></div>
+      <div class="ch-line ch-right"></div>
+      <div class="ch-dot"></div>
+      <div id="choke-ring" class="hidden"></div>
+    </div>
+    <div id="hitmarker" class="hidden">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div id="damage-direction" class="hidden"></div>
+
+    <!-- インタラクトプロンプト（アイテム・サプライ・デスボックス・ジップライン） -->
+    <div id="interact-prompt" class="hidden"></div>
+
+    <!-- スカイダイブ専用 左右高度計＆速度計 -->
+    <div id="skydive-hud" class="hidden">
+      <div class="dive-gauge dive-alt">
+        <div class="dive-gauge-label">ALTITUDE</div>
+        <div class="dive-gauge-bar"><div id="dive-alt-fill"></div></div>
+        <div id="dive-alt-val" class="dive-gauge-val">94m</div>
+      </div>
+      <div class="dive-gauge dive-spd">
+        <div class="dive-gauge-label">SPEED</div>
+        <div class="dive-gauge-bar"><div id="dive-spd-fill"></div></div>
+        <div id="dive-spd-val" class="dive-gauge-val">140</div>
+      </div>
+    </div>
+
+    <!-- シールド割れ・ノックダウン・レジェンド無線字幕 -->
+    <div id="crack-badge" class="hidden">SHIELD CRACKED!</div>
+    <div id="knock-banner" class="hidden"></div>
+    <div id="voice-comms" class="hidden">
+      <span id="voice-speaker">PHANTOM</span>
+      <span id="voice-text">敵のシールドを割った！</span>
+    </div>
+
+    <!-- 回復ラジアルホイール ([4] 長押し) -->
+    <div id="heal-wheel" class="hidden">
+      <div class="wheel-ring"></div>
+      <div id="wheel-sectors" class="wheel-sectors"></div>
+      <div class="wheel-center">
+        <div id="wheel-selected-name">バッテリー</div>
+        <div class="wheel-hint">マウスで選択して [4] を離す</div>
+      </div>
+    </div>
+    <!-- 回復・リロード・リバイブ進行バー -->
+    <div id="action-progress" class="hidden">
+      <div class="ap-header">
+        <span id="ap-title">シールドバッテリー使用中...</span>
+        <span id="ap-timer">4.2s</span>
+      </div>
+      <div class="ap-bar-bg"><div id="ap-bar-fill"></div></div>
+      <div class="ap-hint">移動可 / 射撃または <kbd>4</kbd> でキャンセル</div>
+    </div>
+
+    <!-- 左中段：ゲーム内チャット -->
+    <div id="chat-box" class="chat-box idle">
+      <div id="chat-messages" class="chat-messages"></div>
+      <div id="chat-quick-bar" class="chat-quick-bar hidden">
+        <button type="button" class="chat-quick-btn" data-quick="行くぞ！">行くぞ！</button>
+        <button type="button" class="chat-quick-btn" data-quick="回復して！">回復して！</button>
+        <button type="button" class="chat-quick-btn" data-quick="敵発見！">敵発見！</button>
+        <button type="button" class="chat-quick-btn" data-quick="助けて！">助けて！</button>
+        <button type="button" class="chat-quick-btn" data-quick="ナイス！">ナイス！</button>
+        <button type="button" class="chat-quick-btn" data-quick="GG!">GG!</button>
+      </div>
+      <div id="chat-input-row" class="chat-input-row hidden">
+        <input id="chat-input" type="text" maxlength="100" autocomplete="off" placeholder="メッセージを入力… [Enter送信 / Esc閉じる]" />
+        <button id="btn-chat-send" type="button" class="btn-chat-send">送信</button>
+      </div>
+      <button id="btn-chat-open" type="button" class="chat-hint-btn" title="チャットを開く [Enter / Y]">💬 <kbd>Enter</kbd> チャット</button>
+    </div>
+
+    <!-- 左下：スクワッド＆プレイヤーHP・進化シールド -->
+    <div id="squad-panel">
+      <div id="ally-list"></div>
+      <div id="player-status-card">
+        <div class="player-legend-avatar" id="hud-legend-frame">
+          <img id="hud-legend-img" src="assets/legend_phantom.png" alt="Legend" />
+        </div>
+        <div class="player-bars">
+          <div class="player-name-row">
+            <span id="hud-player-name">YOU (ファントム)</span>
+            <span id="hud-evo-next" class="evo-text">次の進化: 150 DMG</span>
+          </div>
+          <div class="shield-row">
+            <img id="hud-shield-icon" class="hud-shield-icon" src="assets/item_evo_shield.png" alt="Shield" />
+            <div id="shield-segments" class="shield-segments"></div>
+          </div>
+          <div class="hp-bar-outer">
+            <div id="hp-bar-fill"></div>
+            <span id="hp-num-text">100 / 100</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ヴァロラント風 連続キルバナー -->
+    <div id="valorant-kill-banner" class="hidden">
+      <div class="vk-stars" id="vk-stars"></div>
+      <div class="vk-skull">☠</div>
+      <div class="vk-title" id="vk-title">1 KILL</div>
+      <div class="vk-sub" id="vk-sub"></div>
+    </div>
+
+    <!-- 4大タイトル クロスオーバー ミニバー（建築・スモーク・フック・Team-Up・パリィ） -->
+    <div id="crossover-bar">
+      <div class="cx-chip fn">🪵 <span id="hud-mats">200</span> <small>[6]壁 [7]階段 [8]床 [9]屋根 [U]編集</small></div>
+      <div class="cx-chip val">💨 <span id="hud-smoke">3</span> <small>[X]スモーク</small></div>
+      <div class="cx-chip apex">🪝 <span id="hud-grapple">READY</span> <small>[H]フック</small></div>
+      <span id="hud-teamup" class="cx-pill teamup hidden">⚡ TEAM-UP +15%</span>
+      <span id="hud-deflect" class="cx-pill deflect hidden">⚔ KATANA PARRY</span>
+      <span id="hud-passive-pill" class="cx-pill passive hidden"></span>
+    </div>
+
+    <!-- 中央下：回復・投げ物・戦術・アルティメットスロット -->
+    <div id="ability-bar">
+      <div class="ability-slot heal-slot" id="slot-heal">
+        <div class="slot-key">4 <small>(長押し)</small></div>
+        <div class="slot-visual">
+          <img id="hud-heal-img" src="assets/item_battery.png" alt="Heal" />
+        </div>
+        <div class="slot-name" id="hud-heal-name">バッテリー</div>
+        <div class="slot-count" id="hud-heal-count">x2</div>
+      </div>
+      <div class="ability-slot ord-slot" id="slot-ord">
+        <div class="slot-key">G <small>(B切替)</small></div>
+        <div class="slot-visual">
+          <img id="hud-ord-img" src="assets/item_arcstar.svg" alt="Grenade" />
+        </div>
+        <div class="slot-name" id="hud-ord-name">アーク</div>
+        <div class="slot-count" id="hud-ord-count">x2</div>
+      </div>
+      <div class="ability-slot tac-slot" id="slot-tac">
+        <div class="slot-fill-bar" id="tac-fill-bar"></div>
+        <div class="slot-key">Q</div>
+        <div class="slot-visual" id="hud-tac-svg"></div>
+        <div class="slot-name" id="hud-tac-name">虚空へ</div>
+        <div class="slot-cd" id="hud-tac-cd">READY</div>
+      </div>
+      <div class="ability-slot ult-slot" id="slot-ult">
+        <div class="slot-fill-bar" id="ult-fill-bar"></div>
+        <div class="slot-key">Z</div>
+        <div class="slot-visual" id="hud-ult-svg"></div>
+        <div class="slot-name" id="hud-ult-name">次元リフト</div>
+        <div class="slot-cd" id="hud-ult-cd">0%</div>
+      </div>
+    </div>
+
+    <!-- 右下：武器＆弾薬パネル -->
+    <div id="weapon-panel">
+      <div class="weapon-tabs">
+        <div id="wtab-0" class="wtab active">[1] R-301</div>
+        <div id="wtab-1" class="wtab">[2] PK</div>
+      </div>
+      <div class="weapon-main-box">
+        <div class="weapon-art-wrap" id="weapon-art-wrap">
+          <img id="hud-weapon-img" src="assets/weapon_r301.png" alt="Weapon" />
+        </div>
+        <div class="weapon-bottom-row">
+          <div class="weapon-info">
+            <div id="hud-weapon-name" class="weapon-title">R-301 カービン</div>
+            <div id="hud-ammo-type" class="ammo-badge light">LIGHT AMMO</div>
+          </div>
+          <div class="ammo-counter">
+            <span id="hud-mag-ammo" class="mag-big">28</span>
+            <span class="ammo-sep">/</span>
+            <span id="hud-reserve-ammo" class="reserve-small">140</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- デスボックス / インベントリモーダル -->
+  <div id="loot-modal" class="modal-backdrop hidden">
+    <div class="loot-window">
+      <div class="loot-header">
+        <h2 id="loot-modal-title">DEATH BOX <span>デスボックス（アーマースワップ＆補給）</span></h2>
+        <button id="btn-close-loot" class="btn-close">閉じる [Esc / E / Tab]</button>
+      </div>
+      <button id="btn-quick-swap" class="btn-quick-swap hidden">⚡ ワンクリック最速アーマースワップ</button>
+      <div id="loot-items-list" class="loot-items-list"></div>
+      <div class="inventory-section">
+        <h3>YOUR EQUIPMENT &amp; HEALS <span>現在の装備・回復アイテム（クリックで使用/切替）</span></h3>
+        <div id="player-inv-list" class="player-inv-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 武器選択＆詳細スペックモーダル -->
+  <div id="weapon-select-modal" class="modal-backdrop hidden">
+    <div class="ws-window">
+      <div class="ws-header">
+        <h2>WEAPON LOADOUT &amp; MYTHIC SHOP <span>全35種・最強ショップ10＋秘密1</span></h2>
+        <div class="ws-header-right">
+          <div class="ws-coins-chip" title="所持ゲーム内通貨">
+            <span>🪙</span>
+            <strong id="ws-coins-val">1,000</strong>
+            <span class="coin-unit">AC</span>
+          </div>
+          <div id="ws-owned-count" class="ws-owned-chip">最強 0 / 10</div>
+          <button id="btn-claim-daily" class="btn-daily-bonus" type="button">🎁 デイリー +500 AC</button>
+          <button id="btn-close-ws" class="btn-close">決定して閉じる [Esc]</button>
+        </div>
+      </div>
+
+      <!-- スロット選択タブ -->
+      <div class="ws-slot-bar">
+        <button id="ws-tab-0" class="ws-slot-tab active">
+          <span>[1] スロット1（メイン）</span>
+          <strong id="ws-tab-0-name">R-301 カービン</strong>
+        </button>
+        <button id="ws-tab-1" class="ws-slot-tab">
+          <span>[2] スロット2（サブ）</span>
+          <strong id="ws-tab-1-name">ピースキーパー</strong>
+        </button>
+      </div>
+
+      <!-- カテゴリーフィルター -->
+      <div id="ws-cat-bar" class="ws-cat-bar"></div>
+
+      <div class="ws-body">
+        <!-- 左：武器カードグリッド -->
+        <div id="ws-grid" class="ws-grid"></div>
+
+        <!-- 右：詳細スペックパネル -->
+        <div id="ws-detail" class="ws-detail"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 戦績・ランク & カスタムマッチルール モーダル -->
+  <div id="career-rules-modal" class="modal-backdrop hidden">
+    <div class="cr-window">
+      <div class="loot-header">
+        <h2>CAREER &amp; CUSTOM RULES <span>戦績・ランク＆カスタムルール（自動保存）</span></h2>
+        <button id="btn-close-career" class="btn-close">閉じる [Esc]</button>
+      </div>
+      <div class="cr-body">
+        <!-- 左：ランク＆通算戦績 -->
+        <div class="cr-card">
+          <div class="cr-rank-head">
+            <div id="cr-rank-badge" class="cr-rank-badge">BRONZE</div>
+            <div class="cr-rank-info">
+              <div id="cr-rank-jp" class="cr-rank-jp">ブロンズ</div>
+              <div id="cr-rp-text" class="cr-rp-text">0 / 400 RP</div>
+            </div>
+          </div>
+          <div class="cr-bar-bg"><div id="cr-rp-fill" class="cr-bar-fill"></div></div>
+          <div class="cr-level-row">
+            <strong id="cr-level-text">Lv.1</strong>
+            <span id="cr-xp-text">0 / 300 XP</span>
+          </div>
+          <div class="cr-bar-bg xp"><div id="cr-xp-fill" class="cr-bar-fill xp"></div></div>
+          <div class="cr-stat-grid">
+            <div class="cr-stat"><span>試合数</span><strong id="cr-matches">0</strong></div>
+            <div class="cr-stat"><span>勝利記録（通算）</span><strong id="cr-wins">0</strong></div>
+            <div class="cr-stat"><span>勝率</span><strong id="cr-winrate">0%</strong></div>
+            <div class="cr-stat streak"><span>🔥 現在連勝</span><strong id="cr-streak">0</strong></div>
+            <div class="cr-stat streak"><span>👑 最高連勝</span><strong id="cr-best-streak">0</strong></div>
+            <div class="cr-stat"><span>☣ 最高ゾンビWAVE</span><strong id="cr-best-wave">0</strong></div>
+            <div class="cr-stat"><span>通算キル</span><strong id="cr-kills">0</strong></div>
+            <div class="cr-stat"><span>最高キル</span><strong id="cr-best-kills">0</strong></div>
+            <div class="cr-stat"><span>最高ダメージ</span><strong id="cr-best-dmg">0</strong></div>
+          </div>
+          <div id="cr-autosave-info" class="cr-autosave-info">💾 自動セーブ有効（ロードアウト・通貨・戦績を自動保存）</div>
+          <button id="btn-reset-career" class="btn-cr-sub danger" type="button">戦績・ランクのみリセット（AC・武器保持）</button>
+        </div>
+
+        <!-- 右：カスタムマッチルール -->
+        <div class="cr-card">
+          <h3 class="cr-sub-title">CUSTOM MATCH RULES <span>バトルロイヤル設定</span></h3>
+          <div class="cr-rules-list">
+            <label class="cr-rule-row">
+              <span>🤖 AI難易度（精度・連射・建築率）</span>
+              <select id="rule-difficulty">
+                <option value="casual">カジュアル（初心者向け）</option>
+                <option value="normal" selected>ノーマル（標準）</option>
+                <option value="predator">プレデター（超好戦・即建築）</option>
+              </select>
+            </label>
+            <label class="cr-rule-row">
+              <span>🔥 リング縮小スピード</span>
+              <select id="rule-ring-speed">
+                <option value="0.7">ゆったり (0.7×)</option>
+                <option value="1.0" selected>標準 (1.0×)</option>
+                <option value="1.5">高速 (1.5×)</option>
+                <option value="2.0">超高速ターボ (2.0×)</option>
+              </select>
+            </label>
+            <label class="cr-rule-row">
+              <span>🛡 初期進化シールド</span>
+              <select id="rule-start-shield">
+                <option value="1" selected>Lv1 白 (50 HP)</option>
+                <option value="2">Lv2 青 (75 HP)</option>
+                <option value="3">Lv3 紫 (100 HP)</option>
+                <option value="4">Lv4 赤 (125 HP)</option>
+                <option value="5">Lv5 金 (100 / 高速回復)</option>
+              </select>
+            </label>
+            <label class="cr-rule-row">
+              <span>🌙 重力スケール（ジャンプ高さ）</span>
+              <select id="rule-gravity">
+                <option value="0.65">低重力（大ジャンプ）</option>
+                <option value="1.0" selected>標準 (1.0×)</option>
+                <option value="1.25">高重力 (1.25×)</option>
+              </select>
+            </label>
+          </div>
+          <button id="btn-reset-rules" class="btn-cr-sub" type="button">標準ルールに戻す</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ポーズ画面 -->
+  <div id="pause-modal" class="modal-backdrop hidden">
+    <div class="pause-window">
+      <h2>PAUSED <span>一時停止中</span></h2>
+      <p>画面クリックまたは下のボタンで戦闘に復帰します</p>
+      <div id="pause-zombie-warp" class="pause-zombie-warp hidden">
+        <div class="pzw-title">☣ ウェーブ即時ワープ（ZOMBIE SURVIVAL）</div>
+        <div class="pzw-btns">
+          <button type="button" class="zwarp-btn" data-pause-wave="100">W100</button>
+          <button type="button" class="zwarp-btn" data-pause-wave="200">W200</button>
+          <button type="button" class="zwarp-btn" data-pause-wave="300">W300</button>
+          <button type="button" class="zwarp-btn" data-pause-wave="400">W400</button>
+          <button type="button" class="zwarp-btn" data-pause-wave="500">W500</button>
+        </div>
+      </div>
+      <div class="pause-actions">
+        <button id="btn-resume" class="btn-primary">戦闘に復帰する</button>
+        <button id="btn-pause-loadout" class="btn-secondary">武器ロードアウトを変更 [L]</button>
+        <button id="btn-return-menu" class="btn-secondary">タイトル・レジェンド選択へ戻る</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- リザルト / チャンピオン画面 -->
+  <div id="result-screen" class="overlay-screen hidden">
+    <div class="lobby-bg-art"></div>
+    <div class="lobby-bg-scrim"></div>
+    <div id="result-fireworks" class="result-fireworks"></div>
+    <div class="result-layout">
+      <div class="result-legend-art">
+        <img id="res-legend-img" src="assets/legend_phantom.png" alt="Legend" />
+      </div>
+      <div class="result-card">
+        <div class="result-crest-wrap">
+          <img id="res-crest-img" src="assets/champion_crest.svg" alt="Champion Crest" />
+        </div>
+        <div id="result-badge" class="result-badge">CHAMPION</div>
+        <h1 id="result-title">YOU ARE THE APEX CHAMPIONS</h1>
+        <p id="result-subtitle">見事、最後の1部隊まで生き残りました！</p>
+        <div class="result-stats-grid">
+          <div class="rstat"><span>順位</span><strong id="res-rank">#1 / 8</strong></div>
+          <div class="rstat"><span>キル数</span><strong id="res-kills">0</strong></div>
+          <div class="rstat"><span>与ダメージ</span><strong id="res-damage">0</strong></div>
+          <div class="rstat"><span>生存時間</span><strong id="res-time">00:00</strong></div>
+        </div>
+        <div id="res-career-gain" class="res-career-gain hidden"></div>
+        <div class="result-buttons">
+          <button id="btn-play-again" class="btn-primary">もう一度出撃する</button>
+          <button id="btn-back-lobby" class="btn-secondary">ロビーに戻る</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- クエスト & 秘密の最強バランス銃 モーダル -->
+  <div id="quest-modal" class="modal-backdrop hidden">
+    <div class="qm-window">
+      <div class="loot-header">
+        <h2>QUESTS &amp; SECRET WEAPON <span>クエスト報酬＆究極武器解放条件</span></h2>
+        <button id="btn-close-quests" class="btn-close" type="button">閉じる [Esc]</button>
+      </div>
+      <div class="qm-body">
+        <div class="qm-section">
+          <h3 class="cr-sub-title">ACTIVE QUESTS <span>達成でAC＆XP獲得（自動保存）</span></h3>
+          <div id="qm-quest-list" class="qm-list"></div>
+        </div>
+        <div class="qm-section secret">
+          <h3 class="cr-sub-title">♾ アーペックス・インフィニティ Ω <span>いずれか1つ達成で即解放！</span></h3>
+          <div id="qm-secret-status" class="qm-secret-status">未解放</div>
+          <div id="qm-secret-list" class="qm-secret-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 自動セーブ通知トースト -->
+  <div id="autosave-toast" class="autosave-toast hidden">
+    <span class="as-dot"></span>
+    <span id="autosave-toast-text">AUTO SAVED</span>
+  </div>
+
+  <!-- ゲームスクリプト -->
+  <script src="js/config.js"></script>
+  <script src="js/career.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/viewmodel.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/character.js"></script>
+  <script src="js/bots.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/vfx.js"></script>
+  <script src="js/combat.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
